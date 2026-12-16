@@ -1,6 +1,8 @@
 import PreviewCard from "./PreviewCard";
 
-const showcase = [
+// Featured projects. The "All repositories" list on /projects skips these
+// so they don't appear twice (see src/server/data/projects.ts).
+export const showcase = [
   {
     title: "MBTA SDK",
     description:

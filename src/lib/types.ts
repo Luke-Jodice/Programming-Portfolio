@@ -18,4 +18,7 @@ export interface GithubRepo {
   html_url: string;
   language: string | null;
   pushed_at: string;
+  fork: boolean;
+  archived: boolean;
+  topics?: string[];
 }
