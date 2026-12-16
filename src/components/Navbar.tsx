@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+// Home is reached from the name and logo in the header.
 const links = [
-  { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
   { href: "/articles", label: "Writing" },
@@ -16,8 +16,7 @@ export default function Navbar() {
   return (
     <nav aria-label="Primary" className="flex flex-wrap items-center gap-1">
       {links.map(({ href, label }) => {
-        const isActive =
-          href === "/" ? pathname === "/" : pathname.startsWith(href);
+        const isActive = pathname.startsWith(href);
         return (
           <Link
             key={href}

@@ -10,6 +10,20 @@ import "~/styles/globals.css";
 
 const SITE_URL = "https://lukejodice.com";
 
+// Runs before the page paints: use the saved theme, otherwise follow the
+// system setting, so there is no flash of the wrong theme.
+const themeScript = `(function () {
+  try {
+    var saved = localStorage.getItem("theme");
+    var dark = saved
+      ? saved === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var root = document.documentElement;
+    root.classList.toggle("dark", dark);
+    root.style.colorScheme = dark ? "dark" : "light";
+  } catch (e) {}
+})();`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -38,7 +52,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f1f2ee",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f1f2ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#111316" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -49,7 +66,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // The theme script sets the class and color-scheme on <html> before React
+    // hydrates, so the attributes differ from the server render on purpose.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Inline and blocking on purpose: it must run before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="blueprint min-h-screen antialiased">
         <Header />
         <main className="relative z-10">{children}</main>
