@@ -14,8 +14,6 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      DATABASE_URL: "file:./db.sqlite"
     steps:
       - uses: actions/checkout@v7
 
@@ -26,9 +24,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Generate Prisma client
-        run: npx prisma generate
 
       - name: Lint
         run: npm run lint

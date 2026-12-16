@@ -48,8 +48,8 @@ A summary of the modernization work done on the codebase.
 
 ### Stay-up-to-date
 
-- `.github/workflows/ci.yml`: install + Prisma generate + lint + typecheck + build on every push/PR
-- `.github/dependabot.yml`: weekly grouped updates (Next+React, Tailwind, TS+ESLint, Prisma) plus monthly Actions
+- `.github/workflows/ci.yml`: install + lint + typecheck + build on every push/PR
+- `.github/dependabot.yml`: weekly grouped updates (Next+React, Tailwind, TS+ESLint) plus monthly Actions
 
 ## Verified
 
@@ -92,7 +92,6 @@ src/
 │   ├── resume.json
 │   └── articles-static.json
 ├── server/
-│   ├── db.ts                 # Prisma singleton
 │   └── data/                 # 'server-only' fetchers
 │       ├── articles.ts
 │       ├── experience.ts

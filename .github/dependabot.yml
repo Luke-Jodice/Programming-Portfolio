@@ -32,10 +32,6 @@ updates:
           - "@typescript-eslint/*"
           - eslint
           - "@types/eslint"
-      prisma:
-        patterns:
-          - prisma
-          - "@prisma/client"
 
   - package-ecosystem: github-actions
     directory: "/"
