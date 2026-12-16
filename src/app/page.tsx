@@ -12,10 +12,11 @@ import { getArticles } from "~/server/data/articles";
 
 export const revalidate = 3600;
 
+// Draft wording: edit these to match what you are working on.
 const now = [
   "Customer Experience Engineer on Pave at Quickbase",
   "Automating code-page deploys with GitHub Actions",
-  "Writing the Programmer’s New Year Resolution series",
+  "Building the MBTA SDK, a JavaScript layer over the MBTA API",
 ];
 
 const toolbox = [
@@ -56,7 +57,7 @@ export default async function Home() {
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href="#featured"
-                className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-accent px-6 text-base font-semibold text-white transition-colors hover:bg-ink"
+                className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-accent px-6 text-base font-semibold text-on-accent transition-colors hover:bg-ink hover:text-ground"
               >
                 See projects
                 <svg
@@ -129,7 +130,7 @@ export default async function Home() {
       {/* Experience */}
       <section
         aria-labelledby="experience-h"
-        className="blueprint-night text-ground"
+        className="blueprint-night text-night-ink"
       >
         <div className="mx-auto flex max-w-[1200px] flex-wrap gap-14 px-4 py-20 sm:px-8 sm:py-24">
           <div className="flex flex-[1_1_280px] flex-col gap-6">
@@ -156,7 +157,7 @@ export default async function Home() {
             </div>
             <Link
               href="/experience"
-              className="mt-2 inline-flex min-h-12 items-center self-start rounded-full border-[1.5px] border-ground px-6 text-[15px] font-semibold transition-colors hover:bg-ground hover:text-ink"
+              className="mt-2 inline-flex min-h-12 items-center self-start rounded-full border-[1.5px] border-night-ink px-6 text-[15px] font-semibold transition-colors hover:bg-night-ink hover:text-night"
             >
               Full work history →
             </Link>

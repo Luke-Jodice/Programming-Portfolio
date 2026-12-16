@@ -5,7 +5,7 @@ export type ProjectArtKind = "transit" | "route" | "timeline";
 function Transit() {
   // A subway-map style line with stations, one highlighted
   return (
-    <div className="flex h-60 items-center justify-center bg-[#e6e8e2]">
+    <div className="flex h-60 items-center justify-center bg-art">
       <svg
         aria-hidden
         width="320"
@@ -17,8 +17,8 @@ function Transit() {
         className="text-accent"
       >
         <path
+          className="stroke-art-line"
           d="M20 130h70l40-40h70l40-40h60"
-          stroke="#9BA0A5"
           strokeWidth="6"
         />
         <path
@@ -33,12 +33,11 @@ function Transit() {
           [300, 50],
         ].map(([cx, cy]) => (
           <circle
+            className="fill-surface stroke-art-line"
             key={`a${cx}`}
             cx={cx}
             cy={cy}
             r="7"
-            fill="#fff"
-            stroke="#9BA0A5"
             strokeWidth="3"
           />
         ))}
@@ -49,33 +48,31 @@ function Transit() {
           [300, 130],
         ].map(([cx, cy]) => (
           <circle
+            className="fill-surface"
             key={`b${cx}`}
             cx={cx}
             cy={cy}
             r="7"
-            fill="#fff"
             stroke="currentColor"
             strokeWidth="3"
           />
         ))}
         <circle
+          className="fill-surface stroke-ink"
           cx="150"
           cy="100"
           r="11"
-          fill="#fff"
-          stroke="#15171A"
           strokeWidth="3"
         />
         <rect
+          className="fill-surface stroke-art-soft"
           x="118"
           y="136"
           width="64"
           height="22"
           rx="6"
-          fill="#fff"
-          stroke="#D0D3CC"
         />
-        <path d="M128 147h44" stroke="#C6C9C1" strokeWidth="5" />
+        <path className="stroke-sketch-bar" d="M128 147h44" strokeWidth="5" />
       </svg>
     </div>
   );
@@ -135,7 +132,7 @@ const WAVEFORM = [6, 12, 8, 16, 10, 4, 14, 18, 8, 12, 6, 10, 16, 8, 4, 12, 18,
 function Timeline() {
   // An editor viewer above a cut video track and audio waveform, with playhead
   return (
-    <div className="flex h-60 items-center justify-center bg-[#e6e8e2]">
+    <div className="flex h-60 items-center justify-center bg-art">
       <svg
         aria-hidden
         width="320"
@@ -147,13 +144,12 @@ function Timeline() {
         className="text-accent"
       >
         <rect
+          className="fill-surface stroke-art-soft"
           x="110"
           y="10"
           width="100"
           height="56"
           rx="6"
-          fill="#fff"
-          stroke="#D0D3CC"
         />
         <path d="M152 28l16 10-16 10z" fill="currentColor" />
         {[
@@ -162,24 +158,24 @@ function Timeline() {
           [208, 92],
         ].map(([x, w]) => (
           <rect
+            className="fill-surface"
             key={`c${x}`}
             x={x}
             y="82"
             width={w}
             height="22"
             rx="5"
-            fill="#fff"
             stroke="currentColor"
             strokeWidth="3"
           />
         ))}
         <path
+          className="stroke-art-line"
           d="M118 78v30"
-          stroke="#9BA0A5"
           strokeWidth="2"
           strokeDasharray="2 5"
         />
-        <g stroke="#9BA0A5" strokeWidth="3">
+        <g className="stroke-art-line" strokeWidth="3">
           {WAVEFORM.map((h, i) => {
             const x = 24 + i * 8;
             // Leave a gap where the clip was cut
@@ -187,13 +183,12 @@ function Timeline() {
             return <path key={x} d={`M${x} ${134 - h / 2}v${h}`} />;
           })}
         </g>
-        <path d="M168 72v86" stroke="#15171A" strokeWidth="3" />
+        <path className="stroke-ink" d="M168 72v86" strokeWidth="3" />
         <circle
+          className="fill-surface stroke-ink"
           cx="168"
           cy="72"
           r="7"
-          fill="#fff"
-          stroke="#15171A"
           strokeWidth="3"
         />
       </svg>

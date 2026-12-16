@@ -6,6 +6,9 @@
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/aspect-ratio";
 
+/* `dark:` follows the .dark class on <html>, set by the theme script in layout.tsx */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Blueprint theme
  * ground  – page background (graph paper)
@@ -14,6 +17,12 @@
  * muted   – meta text, labels
  * line    – borders, dividers
  * accent  – the single brand color (links, highlights, sketch)
+ * on-accent – text on an accent background
+ * night-*  – the always-dark sections (experience band, article art)
+ * sketch-* / art-* – strokes and panels in the decorative line art
+ *
+ * Dark mode overrides these tokens under `html.dark` below, so components
+ * keep using the same utilities in both themes.
  */
 @theme {
   --color-ground: #f1f2ee;
@@ -24,6 +33,7 @@
   --color-line: #d9dbd5;
   --color-accent: #2e46e6;
   --color-accent-soft: #a9b4ff;
+  --color-on-accent: #ffffff;
 
   /* Kept for components that still reference "primary" */
   --color-primary: #2e46e6;
@@ -33,6 +43,15 @@
   --color-night-line: #3a3e44;
   --color-night-body: #d4d7db;
   --color-night-muted: #b9bdc2;
+  --color-night-ink: #f1f2ee;
+
+  --color-sketch: #b4b8b0;
+  --color-sketch-bar: #c6c9c1;
+  --color-sketch-dim: #aeb2aa;
+  --color-sketch-label: #9ea39b;
+  --color-art: #e6e8e2;
+  --color-art-line: #9ba0a5;
+  --color-art-soft: #d0d3cc;
 
   --font-sans:
     "Schibsted Grotesk Variable", system-ui, -apple-system, sans-serif;
@@ -41,6 +60,42 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --grid-major: #dadcd5;
+    --grid-minor: #e6e8e2;
+    --grid-night: #202328;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --color-ground: #111316;
+    --color-surface: #1a1d21;
+    --color-ink: #eceee9;
+    --color-body: #c3c7cb;
+    --color-muted: #9da3a9;
+    --color-line: #2d3137;
+    --color-accent: #8596ff;
+    --color-on-accent: #111316;
+    --color-primary: #8596ff;
+    --color-primary-dark: #eceee9;
+
+    --color-night: #0a0b0d;
+    --color-night-line: #2d3137;
+
+    --color-sketch: #3c4148;
+    --color-sketch-bar: #2e3238;
+    --color-sketch-dim: #464b52;
+    --color-sketch-label: #6c7279;
+    --color-art: #22262b;
+    --color-art-line: #5c6268;
+    --color-art-soft: #3a3f45;
+
+    --grid-major: #1d2024;
+    --grid-minor: #16181c;
+    --grid-night: #17191d;
+  }
+
   *,
   ::after,
   ::before,
@@ -72,10 +127,10 @@
 .blueprint {
   background-color: var(--color-ground);
   background-image:
-    linear-gradient(#dadcd5 1px, transparent 1px),
-    linear-gradient(90deg, #dadcd5 1px, transparent 1px),
-    linear-gradient(#e6e8e2 1px, transparent 1px),
-    linear-gradient(90deg, #e6e8e2 1px, transparent 1px);
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
   background-size:
     120px 120px,
     120px 120px,
@@ -88,8 +143,8 @@
 .blueprint-night {
   background-color: var(--color-night);
   background-image:
-    linear-gradient(#202328 1px, transparent 1px),
-    linear-gradient(90deg, #202328 1px, transparent 1px);
+    linear-gradient(var(--grid-night) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-night) 1px, transparent 1px);
   background-size: 120px 120px;
 }
 

@@ -8,7 +8,7 @@ import { getGithubRepos } from "~/server/data/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Featured projects and an auto-updating list of Luke Jodice's public GitHub repositories.",
+    "Featured projects and an auto-updating list of Luke Jodice's recent public GitHub repositories.",
 };
 
 export const revalidate = 3600;
@@ -21,8 +21,8 @@ export default async function ProjectsPage() {
       <header className="flex flex-col gap-5">
         <SectionHeading index="01" title="Projects" as="h1" />
         <p className="max-w-2xl text-lg leading-relaxed text-body">
-          A few projects I’m proud of, followed by everything on my GitHub, most
-          recently updated first.
+          A few projects I’m proud of, followed by my other recent work on
+          GitHub, most recently updated first.
         </p>
       </header>
 

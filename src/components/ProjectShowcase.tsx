@@ -1,6 +1,8 @@
 import PreviewCard from "./PreviewCard";
 
-const showcase = [
+// Featured projects. The "All repositories" list on /projects skips these
+// so they don't appear twice (see src/server/data/projects.ts).
+export const showcase = [
   {
     title: "MBTA SDK",
     description:
@@ -13,7 +15,7 @@ const showcase = [
     title: "Cutrec",
     description:
       "A desktop video editor for turning screen and webcam recordings into edited and short-form video. Features transcript-driven cutting, silence and filler-word removal, AI edit suggestions, caption burn-in, and vertical (9:16) reframing.",
-    repoLink: "https://github.com/Luke-Jodice/cutroom",
+    repoLink: "https://github.com/Luke-Jodice/cutrec",
     technologies: ["TypeScript", "Electron", "React", "ffmpeg"],
     art: "timeline",
   },
