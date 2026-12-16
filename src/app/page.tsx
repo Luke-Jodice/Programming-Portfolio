@@ -12,10 +12,11 @@ import { getArticles } from "~/server/data/articles";
 
 export const revalidate = 3600;
 
+// Draft wording: edit these to match what you are working on.
 const now = [
   "Customer Experience Engineer on Pave at Quickbase",
   "Automating code-page deploys with GitHub Actions",
-  "Writing the Programmer’s New Year Resolution series",
+  "Building the MBTA SDK, a JavaScript layer over the MBTA API",
 ];
 
 const toolbox = [
