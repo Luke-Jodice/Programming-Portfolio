@@ -40,7 +40,11 @@ export default function Footer() {
           strokeWidth="1"
           opacity="0.2"
         />
-        <path d="M80 80l17 40 6-16 16-6z" stroke="#9EA39B" strokeWidth="1.5" />
+        <path
+          className="stroke-sketch-label"
+          d="M80 80l17 40 6-16 16-6z"
+          strokeWidth="1.5"
+        />
       </svg>
 
       <div className="relative mx-auto flex max-w-[1200px] flex-col gap-12 px-4 pt-24 pb-12 sm:px-8">

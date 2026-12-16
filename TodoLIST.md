@@ -14,8 +14,8 @@
     [ ] - build projects ;)
 
 ### Nav/Top of Page:
-    [ ] - Add Socials to under name as links
-    [ ] - Make the navigation seem more simplistic
+    [x] - Add Socials to under name as links
+    [x] - Make the navigation seem more simplistic
 
 ### Articles Page:
     [ ] - Display articles that I have written
@@ -31,5 +31,6 @@
             - or a reachout thing
 
 ### Dark mode
+    [x] - Theme tokens, toggle in the header, follows the system setting until toggled
 
 ### MONGO for articles
